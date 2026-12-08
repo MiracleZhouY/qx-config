@@ -8,6 +8,8 @@
 //   这就是 QX 下不能完全去广告的原因, 不是重写规则漏了.
 //   本版只改三处: body 从 $response.bodyBytes 转 Uint8Array; 两处返回修改后 body 的地方改用 $done({bodyBytes});
 //   其余清理逻辑 (保留分组、ADVERT 分区、目标分组、我的页分组) 与原脚本逐行一致.
+// 2026-12-08 v2 (白条修复): 原脚本只删模块/分区, 但把删空后的外层容器 (我的页 field11/field1、首页 field2/field1) 原样保留,
+//   App 会把空容器渲染成一条白色横条, 且空容器与后续刷新之间会跳闪; 本版在某层删空且确实删过内容时, 整层丢弃, 不再留空壳.
 //   验证方法: QX 脚本日志里搜 UMETRIP, 应出现 "page ...: sections=.. removed=.." 或 "my page: ... removed=..",
 //   若出现 "body is not Uint8Array" 说明 QX 没给 bodyBytes, 需确认 QX 版本 / iOS 14+ / MitM 已开.
 function qxBytes(u8) { return u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength); }
@@ -231,7 +233,9 @@ if (!isUmetripNative && EMPTY_PAYLOAD_RESPONSE.indexOf(rpid) < 0) {
       const kept = [];
       for (const field of parseFields(bytes)) {
         if (field.fieldNo === 2 && field.wireType === 2) {
+          const before = stats.removed;
           const list = cleanSectionList(payloadOf(bytes, field), stats);
+          if (list.length === 0 && stats.removed > before) continue;
           kept.push(wrapLengthField(2, list));
         } else {
           kept.push(bytes.subarray(field.start, field.end));
@@ -243,7 +247,9 @@ if (!isUmetripNative && EMPTY_PAYLOAD_RESPONSE.indexOf(rpid) < 0) {
       const kept = [];
       for (const field of parseFields(bytes)) {
         if (field.fieldNo === 1 && field.wireType === 2) {
+          const before = stats.removed;
           const pageData = cleanPageData(payloadOf(bytes, field), stats);
+          if (pageData.length === 0 && stats.removed > before) continue;
           kept.push(wrapLengthField(1, pageData));
         } else {
           kept.push(bytes.subarray(field.start, field.end));
@@ -318,7 +324,9 @@ if (!isUmetripNative && EMPTY_PAYLOAD_RESPONSE.indexOf(rpid) < 0) {
       const kept = [];
       for (const field of parseFields(bytes)) {
         if (field.fieldNo === 11 && field.wireType === 2) {
+          const before = stats.removed;
           const list = myPageInner(payloadOf(bytes, field), stats);
+          if (list.length === 0 && stats.removed > before) continue;
           kept.push(wrapLengthField(11, list));
         } else {
           kept.push(bytes.subarray(field.start, field.end));
@@ -330,7 +338,9 @@ if (!isUmetripNative && EMPTY_PAYLOAD_RESPONSE.indexOf(rpid) < 0) {
       const kept = [];
       for (const field of parseFields(bytes)) {
         if (field.fieldNo === 1 && field.wireType === 2) {
+          const before = stats.removed;
           const inner = cleanMyPageList(payloadOf(bytes, field), stats);
+          if (inner.length === 0 && stats.removed > before) continue;
           kept.push(wrapLengthField(1, inner));
         } else {
           kept.push(bytes.subarray(field.start, field.end));

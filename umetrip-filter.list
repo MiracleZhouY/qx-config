@@ -1,0 +1,8 @@
+# 航旅纵横 - 分流 (Quantumult X)
+# 来源: xingjiu29 Umetrip Loon 插件 umetrip.plugin 的分流段 (最后更新 2026-11-05), 逐行照搬
+# 原插件: https://raw.githubusercontent.com/xingjiu29/Umetrip/refs/heads/main/umetrip.plugin
+# 注意: 本文件是分流文件, 不要按重写订阅; 在 QX [filter_remote] 中添加本文件的 raw 链接,
+# tag=航旅纵横-分流, update-interval=86400, enabled=true (不要加 force-policy, 规则里已写 reject)
+# 作用: 仅拦截 sensors/analytics 上报遥测, 与去广告重写无关
+host, sensors.umetrip.com.cn, reject
+host, analytics.umetrip.com, reject

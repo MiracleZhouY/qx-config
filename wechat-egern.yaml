@@ -1,0 +1,77 @@
+# 微信公众号去广告（Egern 原生格式）
+# 基于 mulanshan 的 wechat-self 模块（Surge 版，2026-11-13，
+# 脚本 surge-self-v2026.11.13.1 / commit 6736c5274e10）适配。
+# 作者已将模块与脚本迁至私有仓库，公开直链已失效（404），
+# 此版本由 MiracleZhouY 存档维护，清理逻辑与原版一致，署名保留。
+# 原仓：https://github.com/mulanshan/surge
+# 覆盖：公众号文章广告 getappmsgad/getappmsgext、商品推广卡
+# cps_product_info、可选文末推荐流 masonryfeed/relatedarticle，
+# 以及小程序广告素材域名与前端遥测拦截。不含第三方脚本；
+# 不承诺清除朋友圈或视频号原生广告（MMTLS 原生流量不在能力范围内）。
+
+name: 微信公众号去广告
+description: 清理公众号文章广告与商品推广卡，可选隐藏文末推荐流；基于 mulanshan wechat-self 适配 Egern 原生格式
+author: mulanshan（Egern 适配：MiracleZhouY）
+homepage: https://github.com/mulanshan/surge
+icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/WeChatOfficialAccount.png
+
+compat_arguments:
+  MINIAPP_AD_POLICY: REJECT
+  TELEMETRY_POLICY: REJECT-NO-DROP
+
+compat_arguments_desc: |
+  - MINIAPP_AD_POLICY：小程序广告素材策略 [REJECT, DIRECT]，默认 REJECT；遇到小程序看激励视频领券/解锁异常或样式缺失时改为 DIRECT。
+  - TELEMETRY_POLICY：前端遥测策略 [REJECT-NO-DROP, DIRECT]，默认 REJECT-NO-DROP；静默拦截 badjs.weixinbridge.com 前端异常上报，小程序开发者调试时改为 DIRECT。
+
+env_schema:
+  CLEAN_ADS:
+    name: 清理明确广告
+    description: 清理公众号文章广告与商品推广卡，保留阅读数、点赞、评论与合集数据
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  HIDE_BOTTOM_FEED:
+    name: 隐藏文末推荐流
+    description: 开启后清理公众号文末瀑布流与相关推荐
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  DEBUG:
+    name: 启用调试模式
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+
+rules:
+  # 微信小程序与文章内嵌广告素材主机（精确 DOMAIN，避免误伤）
+  - domain:
+      match: wxa.wxs.qq.com
+      policy: "{{{MINIAPP_AD_POLICY}}}"
+  - domain:
+      match: wximg.wxs.qq.com
+      policy: "{{{MINIAPP_AD_POLICY}}}"
+  - domain:
+      match: wxsmw.wxs.qq.com
+      policy: "{{{MINIAPP_AD_POLICY}}}"
+  # 微信内嵌网页/小程序前端 JS 异常遥测上报
+  - domain:
+      match: badjs.weixinbridge.com
+      policy: "{{{TELEMETRY_POLICY}}}"
+
+scriptings:
+  - http_response:
+      name: wechat-self
+      match: '^https://mp\.weixin\.qq\.com/mp/(?:getappmsgad|getappmsgext|cps_product_info|masonryfeed|relatedarticle)(?:\?.*)?$'
+      script_url: https://raw.githubusercontent.com/MiracleZhouY/qx-config/main/wechat-self.egern.js
+      update_interval: 86400
+      max_size: 1048576
+      timeout: 10
+      body_required: true
+
+mitm:
+  hostnames:
+    includes:
+      - mp.weixin.qq.com

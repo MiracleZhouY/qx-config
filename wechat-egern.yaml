@@ -17,21 +17,16 @@ icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/WeCh
 
 compat_arguments:
   TELEMETRY_POLICY: REJECT-NO-DROP
+  BOTTOM_FEED_DISABLED: false
 
 compat_arguments_desc: |
+  - BOTTOM_FEED_DISABLED：文末推荐流接口开关，false=开启清理（默认），true=完全关闭该接口匹配（不缓冲、不跑脚本，文末推荐/广告会恢复）。
   - TELEMETRY_POLICY：前端遥测策略 [REJECT-NO-DROP, DIRECT]，默认 REJECT-NO-DROP；静默拦截 badjs.weixinbridge.com 前端异常上报，小程序开发者调试时改为 DIRECT。
 
 env_schema:
   CLEAN_ADS:
     name: 清理明确广告
     description: 清理公众号文章广告与商品推广卡，保留阅读数、点赞、评论与合集数据
-    default_value: "true"
-    options:
-      - "true"
-      - "false"
-  HIDE_BOTTOM_FEED:
-    name: 隐藏文末推荐流
-    description: 开启后清理公众号文末瀑布流与相关推荐
     default_value: "true"
     options:
       - "true"
@@ -52,12 +47,23 @@ rules:
 scriptings:
   - http_response:
       name: wechat-self
-      match: '^https://mp\.weixin\.qq\.com/mp/(?:getappmsgad|getappmsgext|cps_product_info|masonryfeed|relatedarticle)(?:\?.*)?$'
+      match: '^https://mp\.weixin\.qq\.com/mp/(?:getappmsgad|getappmsgext|cps_product_info)(?:\?.*)?$'
+      script_url: https://raw.githubusercontent.com/MiracleZhouY/qx-config/main/wechat-self.egern.js
+      update_interval: 86400
+      max_size: 262144
+      timeout: 5
+      body_required: true
+  - http_response:
+      name: wechat-bottom-feed
+      match: '^https://mp\.weixin\.qq\.com/mp/(?:masonryfeed|relatedarticle)(?:\?.*)?$'
       script_url: https://raw.githubusercontent.com/MiracleZhouY/qx-config/main/wechat-self.egern.js
       update_interval: 86400
       max_size: 524288
       timeout: 5
       body_required: true
+      disabled: {{{BOTTOM_FEED_DISABLED}}}
+      env:
+        HIDE_BOTTOM_FEED: "true"
 
 mitm:
   hostnames:

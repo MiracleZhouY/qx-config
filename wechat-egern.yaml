@@ -10,7 +10,7 @@
 # 不承诺清除朋友圈或视频号原生广告（MMTLS 原生流量不在能力范围内）。
 
 name: 微信公众号去广告
-description: 清理公众号文章广告与商品推广卡（轻量版：不拦截文末推荐流与小程序素材域名）；基于 mulanshan wechat-self 适配 Egern 原生格式
+description: 清理公众号文章广告、商品推广卡与文末推荐流（不拦截小程序素材域名，避免公众号列表卡顿）；基于 mulanshan wechat-self 适配 Egern 原生格式
 author: mulanshan（Egern 适配：MiracleZhouY）
 homepage: https://github.com/mulanshan/surge
 icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/WeChatOfficialAccount.png
@@ -25,6 +25,13 @@ env_schema:
   CLEAN_ADS:
     name: 清理明确广告
     description: 清理公众号文章广告与商品推广卡，保留阅读数、点赞、评论与合集数据
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  HIDE_BOTTOM_FEED:
+    name: 隐藏文末推荐流
+    description: 开启后清理公众号文末瀑布流与相关推荐
     default_value: "true"
     options:
       - "true"
@@ -45,10 +52,10 @@ rules:
 scriptings:
   - http_response:
       name: wechat-self
-      match: '^https://mp\.weixin\.qq\.com/mp/(?:getappmsgad|getappmsgext|cps_product_info)(?:\?.*)?$'
+      match: '^https://mp\.weixin\.qq\.com/mp/(?:getappmsgad|getappmsgext|cps_product_info|masonryfeed|relatedarticle)(?:\?.*)?$'
       script_url: https://raw.githubusercontent.com/MiracleZhouY/qx-config/main/wechat-self.egern.js
       update_interval: 86400
-      max_size: 262144
+      max_size: 524288
       timeout: 5
       body_required: true
 

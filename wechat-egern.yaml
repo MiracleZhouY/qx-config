@@ -31,6 +31,13 @@ env_schema:
     options:
       - "true"
       - "false"
+  HIDE_BOTTOM_FEED:
+    name: 隐藏文末推荐流
+    description: 开启后清理公众号文末瀑布流与相关推荐；关闭后不清理（接口仍匹配，如需完全关闭接口见模块参数 BOTTOM_FEED_DISABLED）
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
   DEBUG:
     name: 启用调试模式
     default_value: "false"

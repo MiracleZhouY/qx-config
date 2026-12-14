@@ -10,17 +10,17 @@
 # 不承诺清除朋友圈或视频号原生广告（MMTLS 原生流量不在能力范围内）。
 
 name: 微信公众号去广告
-description: 清理公众号文章广告、商品推广卡与文末推荐流（不拦截小程序素材域名，避免公众号列表卡顿）；基于 mulanshan wechat-self 适配 Egern 原生格式
+description: 清理公众号文章广告与商品推广卡，可选隐藏文末推荐流；基于 mulanshan wechat-self 适配 Egern 原生格式
 author: mulanshan（Egern 适配：MiracleZhouY）
 homepage: https://github.com/mulanshan/surge
 icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/WeChatOfficialAccount.png
 
 compat_arguments:
+  MINIAPP_AD_POLICY: REJECT
   TELEMETRY_POLICY: REJECT-NO-DROP
-  BOTTOM_FEED_DISABLED: false
 
 compat_arguments_desc: |
-  - BOTTOM_FEED_DISABLED：文末推荐流接口开关，false=开启清理（默认），true=完全关闭该接口匹配（不缓冲、不跑脚本，文末推荐/广告会恢复）。
+  - MINIAPP_AD_POLICY：小程序广告素材策略 [REJECT, DIRECT]，默认 REJECT；遇到小程序看激励视频领券/解锁异常或样式缺失时改为 DIRECT。
   - TELEMETRY_POLICY：前端遥测策略 [REJECT-NO-DROP, DIRECT]，默认 REJECT-NO-DROP；静默拦截 badjs.weixinbridge.com 前端异常上报，小程序开发者调试时改为 DIRECT。
 
 env_schema:
@@ -33,8 +33,8 @@ env_schema:
       - "false"
   HIDE_BOTTOM_FEED:
     name: 隐藏文末推荐流
-    description: 开启后清理公众号文末瀑布流与相关推荐；关闭后不清理（接口仍匹配，如需完全关闭接口见模块参数 BOTTOM_FEED_DISABLED）
-    default_value: "true"
+    description: 开启后清理公众号文末瀑布流与相关推荐
+    default_value: "false"
     options:
       - "true"
       - "false"
@@ -46,6 +46,16 @@ env_schema:
       - "false"
 
 rules:
+  # 微信小程序与文章内嵌广告素材主机（精确 DOMAIN，避免误伤）
+  - domain:
+      match: wxa.wxs.qq.com
+      policy: "{{{MINIAPP_AD_POLICY}}}"
+  - domain:
+      match: wximg.wxs.qq.com
+      policy: "{{{MINIAPP_AD_POLICY}}}"
+  - domain:
+      match: wxsmw.wxs.qq.com
+      policy: "{{{MINIAPP_AD_POLICY}}}"
   # 微信内嵌网页/小程序前端 JS 异常遥测上报
   - domain:
       match: badjs.weixinbridge.com
@@ -54,23 +64,12 @@ rules:
 scriptings:
   - http_response:
       name: wechat-self
-      match: '^https://mp\.weixin\.qq\.com/mp/(?:getappmsgad|getappmsgext|cps_product_info)(?:\?.*)?$'
+      match: '^https://mp\.weixin\.qq\.com/mp/(?:getappmsgad|getappmsgext|cps_product_info|masonryfeed|relatedarticle)(?:\?.*)?$'
       script_url: https://raw.githubusercontent.com/MiracleZhouY/qx-config/main/wechat-self.egern.js
       update_interval: 86400
-      max_size: 262144
-      timeout: 5
+      max_size: 1048576
+      timeout: 10
       body_required: true
-  - http_response:
-      name: wechat-bottom-feed
-      match: '^https://mp\.weixin\.qq\.com/mp/(?:masonryfeed|relatedarticle)(?:\?.*)?$'
-      script_url: https://raw.githubusercontent.com/MiracleZhouY/qx-config/main/wechat-self.egern.js
-      update_interval: 86400
-      max_size: 524288
-      timeout: 5
-      body_required: true
-      disabled: {{{BOTTOM_FEED_DISABLED}}}
-      env:
-        HIDE_BOTTOM_FEED: "true"
 
 mitm:
   hostnames:

@@ -1,4 +1,4 @@
-# 微信公众号去广告（Egern 原生格式）
+# 【Egern 版】微信公众号去广告（Egern 原生 YAML 格式，仅供 Egern 使用）
 # 基于 mulanshan 的 wechat-self 模块（Surge 版，2026-11-13，
 # 脚本 surge-self-v2026.11.13.1 / commit 6736c5274e10）适配。
 # 作者已将模块与脚本迁至私有仓库，公开直链已失效（404），
@@ -9,8 +9,8 @@
 # 以及小程序广告素材域名与前端遥测拦截。不含第三方脚本；
 # 不承诺清除朋友圈或视频号原生广告（MMTLS 原生流量不在能力范围内）。
 
-name: 微信公众号去广告
-description: 清理公众号文章广告与商品推广卡，可选隐藏文末推荐流；基于 mulanshan wechat-self 适配 Egern 原生格式
+name: 微信公众号去广告（Egern版）
+description: 【Egern版】清理公众号文章广告与商品推广卡，可选隐藏文末推荐流；基于 mulanshan wechat-self 适配 Egern 原生格式
 author: mulanshan（Egern 适配：MiracleZhouY）
 homepage: https://github.com/mulanshan/surge
 icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/WeChatOfficialAccount.png

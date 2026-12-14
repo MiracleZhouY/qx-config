@@ -61,6 +61,45 @@ rules:
       match: badjs.weixinbridge.com
       policy: "{{{TELEMETRY_POLICY}}}"
 
+  # 腾讯广告联盟 / 广点通（借鉴 Minis wechat-lite，2026-10-06）
+  - domain_suffix:
+      match: pgdt.gtimg.cn
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: pgdt.ugdtimg.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: gdt.qq.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: l.qq.com
+      policy: REJECT-NO-DROP
+  - domain:
+      match: sdk.e.qq.com
+      policy: REJECT-NO-DROP
+  - domain:
+      match: tangram.e.qq.com
+      policy: REJECT-NO-DROP
+  - domain:
+      match: wxsmsdy.video.qq.com
+      policy: REJECT-NO-DROP
+  # 统计 / 埋点（借鉴 Minis wechat-lite）
+  - domain:
+      match: otheve.beacon.qq.com
+      policy: REJECT-NO-DROP
+  - domain:
+      match: oth.str.mdt.qq.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: pingjs.qq.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: tajs.qq.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: ta.qq.com
+      policy: REJECT-NO-DROP
+
 scriptings:
   - http_response:
       name: wechat-self

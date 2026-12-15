@@ -1,0 +1,26 @@
+# Clash Royale 国际服规则集【Egern版】
+# NAME: ClashRoyale（Egern版）
+# AUTHOR: MiracleZhouY
+# REPO: https://github.com/MiracleZhouY/qx-config
+# UPDATED: 2026-12-15
+# 说明: 皇室战争国际服分流规则集，仅供 Egern 使用（rule_sets 引用）。
+#       覆盖游戏服务器（game.clashroyaleapp.com，TCP 9339）、Supercell ID 登录、
+#       官网/商店/客服。建议指向低延迟节点组（HK/SG），并放在 China/GEOIP 规则之前。
+#       国服（微信/QQ 登录）不要用本规则集，国服应直连。
+# 来源: 域名整理自 v2fly domain-list-community 的 supercell 分类
+#       （经 Valiumlove/MultiClientProxyCore 的 Egern 版 Supercell.yaml 核对），
+#       仅保留 Clash Royale 相关域名，未包含荒野乱斗/部落冲突等其他 Supercell 游戏。
+domain_set:
+  - supercell.helpshift.com
+  - supercell.zendesk.com
+domain_suffix_set:
+  - clash.com
+  - clashroyale.com
+  - clashroyaleapp.com
+  - supercell.com
+  - supercell.net
+  - supercellcreators.com
+  - supercellgames.com
+  - supercellid.com
+  - supercellstore.com
+  - supr.cl

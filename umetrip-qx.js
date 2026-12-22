@@ -10,6 +10,10 @@
 //   其余清理逻辑 (保留分组、ADVERT 分区、目标分组、我的页分组) 与原脚本逐行一致.
 // 2026-12-08 v2 (白条修复): 原脚本只删模块/分区, 但把删空后的外层容器 (我的页 field11/field1、首页 field2/field1) 原样保留,
 //   App 会把空容器渲染成一条白色横条, 且空容器与后续刷新之间会跳闪; 本版在某层删空且确实删过内容时, 整层丢弃, 不再留空壳.
+// 2026-12-22 v3 (我的页中部白色空白横条): 我的页中部两张半宽白卡是运营卡/权益分区,
+//   原脚本按 groupId 删模块后分区壳还在, App 渲染成空白横条; 借鉴 yisaings/surge 的
+//   umetrip-gw.js (2026-12) 我的页判定: hasOperationCard=true、trackName=equity/advert、
+//   /fs/advert/、票券权益分区整段删除, 客服/我的证件/常客卡分区保留优先.
 //   验证方法: QX 脚本日志里搜 UMETRIP, 应出现 "page ...: sections=.. removed=.." 或 "my page: ... removed=..",
 //   若出现 "body is not Uint8Array" 说明 QX 没给 bodyBytes, 需确认 QX 版本 / iOS 14+ / MitM 已开.
 function qxBytes(u8) { return u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength); }
@@ -297,10 +301,18 @@ if (!isUmetripNative && EMPTY_PAYLOAD_RESPONSE.indexOf(rpid) < 0) {
     }
     function moduleShouldBeRemoved(record) {
       const text = decoder.decode(record);
+      // 保留优先: 客服/证件/常客卡分区不删 (借鉴 yisaings umetrip-gw.js)
+      if (/"title"\s*:\s*"客服"/.test(text)) return false;
+      if (text.indexOf("我的证件") >= 0 || text.indexOf("常客卡") >= 0) return false;
       for (const gid of MY_PAGE_GROUPS) {
         if (text.indexOf('"groupId":' + gid) >= 0) return true;
         if (text.indexOf('"groupId": ' + gid) >= 0) return true;
       }
+      // 运营卡/权益/广告分区整段删, 否则删空留壳渲染成白色横条 (2026-12-22 v3)
+      if (/"hasOperationCard"\s*:\s*true/.test(text)) return true;
+      if (/"trackName"\s*:\s*"(equity|advert)"/.test(text)) return true;
+      if (text.indexOf("/fs/advert/") >= 0) return true;
+      if (/"title"\s*:\s*"票券权益"/.test(text)) return true;
       return (
         text.indexOf("会员卡片") >= 0 ||
         (text.indexOf("我的页") >= 0 && text.indexOf("腰部") >= 0)

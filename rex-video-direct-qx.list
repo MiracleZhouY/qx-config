@@ -14,13 +14,15 @@
 #       （gz360.tv、haiwaiapi.1fc8ab0.com、api.wsyzy.net、wsyzy.cc、
 #       app2.dsx.ac、zip0.com、kekys.com），流量小且大陆直连可能被干扰；
 #       cdn77.org 等公共 CDN 落点整域直连会误伤其他服务，不收录。
-# 待实测（文件末尾注释，未启用）: 瓜子播放/海报、无损云海报，
+# 待实测（文件末尾注释，未启用）: 瓜子海报、无损云海报，
 #       海外 CDN/Cloudflare，大陆直连速度与可用性需设备实测后决定。
 # 待收录: getav.js、juhe.js 为 REXENC 加密模块，源码不可读，
 #       需设备上各播放一次后从连接记录抓域名再追加。
 # 注意: 采集站域名会轮换；某条线路突然播不了时看连接记录里的新域名，
 #       把模块链接或截图发回即可更新本规则集。IP 规则为 /32 单点，
 #       驰时录解析 IP 轮换后需更新。
+# 瓜子影视 gz360.makka v1.0.5（2026-12-24 用户设备实测大陆直连流畅）
+host-suffix, eny7kg.com, direct  # 播放清单与分片 wjm，CDN77
 # 无损云 wsyzy.makka v1.0.5（播放/分片为国内采集站 CDN，香港节点）
 host-suffix, wsyzym3u8.com, direct  # 播放清单 v1-v15
 host-suffix, wsyzyts.vip, direct  # 播放分片 v*，只收清单域会漏掉分片
@@ -61,6 +63,7 @@ host-suffix, 360zyx.vip, direct  # 分片 vod
 host-suffix, jisuzyv.com, direct  # 极速线 vv（海外探测失败，疑似限国内）
 host-suffix, bfllvip.com, direct  # 暴风线 s1/s2
 host-suffix, ddbbffcdn.com, direct  # 暴风分片 c1
+host-suffix, feifeiimg.vip, direct  # 非凡线海报图床 img（用户本地规则并入）
 # 编号轮换线路（关键词）
 host-keyword, modujx, direct  # 魔都线 play/bf.modujxNN（ZIP0 线路7）
 host-keyword, ryplay, direct  # 如意线 cdnN.ryplayN（ZIP0 线路2）
@@ -79,6 +82,5 @@ ip-cidr, 43.248.131.198/32, direct  # 驰时录解析，移动镇江
 ip-cidr, 202.189.6.83/32, direct  # 驰时录解析，国内
 ip-cidr, 111.170.141.203/32, direct  # 驰时录解析，电信国内
 # 待实测（未启用）:
-# host-suffix, eny7kg.com, direct  # 瓜子播放 wjm，CDN77 海外节点
 # host-suffix, ms39pn.com, direct  # 瓜子海报 img2，Cloudflare
 # host-suffix, wsyzy.org, direct  # 无损云海报 img1，Cloudflare

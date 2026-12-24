@@ -1,0 +1,84 @@
+# Rex 影视中国直连规则集【QX版】
+# NAME: RexVideoDirect（QX版）
+# AUTHOR: MiracleZhouY
+# REPO: https://github.com/MiracleZhouY/qx-config
+# UPDATED: 2026-12-24
+# 说明: Rex/Forward 影视模块中可在中国大陆直连 的播放/分片/接口域名，
+#       [filter_remote] 里订阅（纯分流、无重写，所以是 .list 不是混合 .conf），指向 DIRECT，放在 China/GEOIP/默认规则之前。
+#       后续新增同类模块往本文件追加，订阅端刷新即可，不必逐个加本地规则。
+# 判定口径（2026-12-24 实测采样 + DNS/IP 归属核查）:
+#       国内采集站/CDN 线路本就是给大陆用户用的，多条线路对海外 IP 返回
+#       403 或直接失败，走海外节点反而播不了，大陆直连才是通路；
+#       编号轮换的线路（modujxNN、ffzy-* 等）用关键词规则覆盖。
+# 未收录（保留走代理）: 各模块站点/接口中的 Cloudflare 域名
+#       （gz360.tv、haiwaiapi.1fc8ab0.com、api.wsyzy.net、wsyzy.cc、
+#       app2.dsx.ac、zip0.com、kekys.com），流量小且大陆直连可能被干扰；
+#       cdn77.org 等公共 CDN 落点整域直连会误伤其他服务，不收录。
+# 待实测（文件末尾注释，未启用）: 瓜子播放/海报、无损云海报，
+#       海外 CDN/Cloudflare，大陆直连速度与可用性需设备实测后决定。
+# 待收录: getav.js、juhe.js 为 REXENC 加密模块，源码不可读，
+#       需设备上各播放一次后从连接记录抓域名再追加。
+# 注意: 采集站域名会轮换；某条线路突然播不了时看连接记录里的新域名，
+#       把模块链接或截图发回即可更新本规则集。IP 规则为 /32 单点，
+#       驰时录解析 IP 轮换后需更新。
+# 无损云 wsyzy.makka v1.0.5（播放/分片为国内采集站 CDN，香港节点）
+host-suffix, wsyzym3u8.com, direct  # 播放清单 v1-v15
+host-suffix, wsyzyts.vip, direct  # 播放分片 v*，只收清单域会漏掉分片
+# 驰时录多源 zen.cheyong.rex.stream v1.0.0（ZenMoFiShi）
+host-suffix, tyghyj.com, direct  # TX 线 svip，腾讯 EdgeOne
+host-suffix, czzyplay.com, direct  # YK 线 svip11
+host-suffix, dibgrt.com, direct  # 分片 xgplay*
+host-suffix, onewsvod.com, direct  # 独家2
+host-suffix, yishihui.com, direct  # 独家1，阿里昆仑 CDN，国内 IP
+host-suffix, 1ljx.com, direct  # 解析接口 coffee，移动国内 IP
+host-suffix, shenhua7.vip, direct  # 解析接口 aws（海外探测失败，疑似限国内）
+host-suffix, tc.qq.com, direct  # 腾讯视频分片 omts
+host-suffix, wxs.qq.com, direct  # 微信分片
+host-suffix, douyinvod.com, direct  # 抖音分片
+host-suffix, byteimg.com, direct  # 字节图片/签名
+host-suffix, yximgs.com, direct  # 快手
+host-suffix, xhscdn.com, direct  # 小红书
+host-suffix, iqiyi.com, direct  # 爱奇艺分片 tpa-video
+host-suffix, tencent-cloud.com, direct  # 腾讯云点播
+host-suffix, cmecloud.cn, direct  # 移动云存储
+# 可可影视 zen.keke.rex.stream v1.0.0（ZenMoFiShi，接口为腾讯 EdgeOne/金山云/国内 IP）
+host-suffix, qvfic.com, direct  # 接口 vcache/vlogic，动态发现的现行域名
+host-suffix, ybsdkl.cn, direct  # 接口 vcache/vlogic，EdgeOne
+host-suffix, shkjbd.com, direct  # 接口 vcache/vlogic，香港节点
+host-suffix, srnffc.cn, direct  # 接口 vcache/vlogic，金山云 CDN
+host-suffix, mjrlin.cn, direct  # 接口 vcache/vlogic，国内 IP
+host-suffix, bfvvs.com, direct  # HN 线清单 hn，百度云 DNS，电信国内 IP
+host-suffix, ymuuy.com, direct  # HN 线分片 hnts
+host-suffix, bfikuncdn.com, direct  # ikun 线
+host-suffix, kkzycdn.com, direct  # kk 线分片
+host-suffix, subokk.com, direct  # 速播线 play（海外探测失败，疑似限国内）
+host-suffix, hhuus.com, direct  # 豪华线 play（海外探测失败，疑似限国内）
+host-suffix, gsuus.com, direct  # 光速线 v（海外探测失败，疑似限国内）
+host-suffix, xluuss.com, direct  # 新浪线 play（海外探测失败，疑似限国内）
+# ZIP0 zip0.com.resource v1.1.1（ZenMoFiShi）
+host-suffix, maowushi.com, direct  # 线路5 vod1/vod2 清单+分片+密钥
+host-suffix, 360zyx.vip, direct  # 分片 vod
+host-suffix, jisuzyv.com, direct  # 极速线 vv（海外探测失败，疑似限国内）
+host-suffix, bfllvip.com, direct  # 暴风线 s1/s2
+host-suffix, ddbbffcdn.com, direct  # 暴风分片 c1
+# 编号轮换线路（关键词）
+host-keyword, modujx, direct  # 魔都线 play/bf.modujxNN（ZIP0 线路7）
+host-keyword, ryplay, direct  # 如意线 cdnN.ryplayN（ZIP0 线路2）
+host-keyword, ryiplay, direct  # 如意线 svip.ryiplayNN
+host-keyword, ffzy, direct  # 非凡线 ffzy-play/online/bofang（海外 403，限国内）
+host-keyword, dytt, direct  # 电影天堂线 dytt-live/play/film/look/hot（海外 403，限国内）
+host-keyword, lzcdn, direct  # 量子线 lzcdnNN/lzcdnvN
+host-keyword, lz-cdn, direct  # 量子线 hd.lz-cdnNN
+host-keyword, cdnlz, direct  # 量子线 v.cdnlzNN
+host-keyword, fengbao, direct  # 风暴线 v.fengbaoNN
+host-keyword, rrcdnbf, direct  # 暴风分片 c1.rrcdnbfN
+# 驰时录解析/播放 IP（国内）
+ip-cidr, 43.248.128.134/32, direct  # 驰时录 QY/TX/YK 线，移动镇江
+ip-cidr, 43.248.96.62/32, direct  # 驰时录 独家3，移动镇江
+ip-cidr, 43.248.131.198/32, direct  # 驰时录解析，移动镇江
+ip-cidr, 202.189.6.83/32, direct  # 驰时录解析，国内
+ip-cidr, 111.170.141.203/32, direct  # 驰时录解析，电信国内
+# 待实测（未启用）:
+# host-suffix, eny7kg.com, direct  # 瓜子播放 wjm，CDN77 海外节点
+# host-suffix, ms39pn.com, direct  # 瓜子海报 img2，Cloudflare
+# host-suffix, wsyzy.org, direct  # 无损云海报 img1，Cloudflare

@@ -1,0 +1,84 @@
+# Rex 影视中国直连规则集【Loon版】
+# NAME: RexVideoDirect（Loon版）
+# AUTHOR: MiracleZhouY
+# REPO: https://github.com/MiracleZhouY/qx-config
+# UPDATED: 2026-12-24
+# 说明: Rex/Forward 影视模块中可在中国大陆直连 的播放/分片/接口域名，
+#       [Remote Rule] 里订阅并指定 policy=DIRECT，Surge 同格式可用，指向 DIRECT，放在 China/GEOIP/默认规则之前。
+#       后续新增同类模块往本文件追加，订阅端刷新即可，不必逐个加本地规则。
+# 判定口径（2026-12-24 实测采样 + DNS/IP 归属核查）:
+#       国内采集站/CDN 线路本就是给大陆用户用的，多条线路对海外 IP 返回
+#       403 或直接失败，走海外节点反而播不了，大陆直连才是通路；
+#       编号轮换的线路（modujxNN、ffzy-* 等）用关键词规则覆盖。
+# 未收录（保留走代理）: 各模块站点/接口中的 Cloudflare 域名
+#       （gz360.tv、haiwaiapi.1fc8ab0.com、api.wsyzy.net、wsyzy.cc、
+#       app2.dsx.ac、zip0.com、kekys.com），流量小且大陆直连可能被干扰；
+#       cdn77.org 等公共 CDN 落点整域直连会误伤其他服务，不收录。
+# 待实测（文件末尾注释，未启用）: 瓜子播放/海报、无损云海报，
+#       海外 CDN/Cloudflare，大陆直连速度与可用性需设备实测后决定。
+# 待收录: getav.js、juhe.js 为 REXENC 加密模块，源码不可读，
+#       需设备上各播放一次后从连接记录抓域名再追加。
+# 注意: 采集站域名会轮换；某条线路突然播不了时看连接记录里的新域名，
+#       把模块链接或截图发回即可更新本规则集。IP 规则为 /32 单点，
+#       驰时录解析 IP 轮换后需更新。
+# 无损云 wsyzy.makka v1.0.5（播放/分片为国内采集站 CDN，香港节点）
+DOMAIN-SUFFIX,wsyzym3u8.com,DIRECT  # 播放清单 v1-v15
+DOMAIN-SUFFIX,wsyzyts.vip,DIRECT  # 播放分片 v*，只收清单域会漏掉分片
+# 驰时录多源 zen.cheyong.rex.stream v1.0.0（ZenMoFiShi）
+DOMAIN-SUFFIX,tyghyj.com,DIRECT  # TX 线 svip，腾讯 EdgeOne
+DOMAIN-SUFFIX,czzyplay.com,DIRECT  # YK 线 svip11
+DOMAIN-SUFFIX,dibgrt.com,DIRECT  # 分片 xgplay*
+DOMAIN-SUFFIX,onewsvod.com,DIRECT  # 独家2
+DOMAIN-SUFFIX,yishihui.com,DIRECT  # 独家1，阿里昆仑 CDN，国内 IP
+DOMAIN-SUFFIX,1ljx.com,DIRECT  # 解析接口 coffee，移动国内 IP
+DOMAIN-SUFFIX,shenhua7.vip,DIRECT  # 解析接口 aws（海外探测失败，疑似限国内）
+DOMAIN-SUFFIX,tc.qq.com,DIRECT  # 腾讯视频分片 omts
+DOMAIN-SUFFIX,wxs.qq.com,DIRECT  # 微信分片
+DOMAIN-SUFFIX,douyinvod.com,DIRECT  # 抖音分片
+DOMAIN-SUFFIX,byteimg.com,DIRECT  # 字节图片/签名
+DOMAIN-SUFFIX,yximgs.com,DIRECT  # 快手
+DOMAIN-SUFFIX,xhscdn.com,DIRECT  # 小红书
+DOMAIN-SUFFIX,iqiyi.com,DIRECT  # 爱奇艺分片 tpa-video
+DOMAIN-SUFFIX,tencent-cloud.com,DIRECT  # 腾讯云点播
+DOMAIN-SUFFIX,cmecloud.cn,DIRECT  # 移动云存储
+# 可可影视 zen.keke.rex.stream v1.0.0（ZenMoFiShi，接口为腾讯 EdgeOne/金山云/国内 IP）
+DOMAIN-SUFFIX,qvfic.com,DIRECT  # 接口 vcache/vlogic，动态发现的现行域名
+DOMAIN-SUFFIX,ybsdkl.cn,DIRECT  # 接口 vcache/vlogic，EdgeOne
+DOMAIN-SUFFIX,shkjbd.com,DIRECT  # 接口 vcache/vlogic，香港节点
+DOMAIN-SUFFIX,srnffc.cn,DIRECT  # 接口 vcache/vlogic，金山云 CDN
+DOMAIN-SUFFIX,mjrlin.cn,DIRECT  # 接口 vcache/vlogic，国内 IP
+DOMAIN-SUFFIX,bfvvs.com,DIRECT  # HN 线清单 hn，百度云 DNS，电信国内 IP
+DOMAIN-SUFFIX,ymuuy.com,DIRECT  # HN 线分片 hnts
+DOMAIN-SUFFIX,bfikuncdn.com,DIRECT  # ikun 线
+DOMAIN-SUFFIX,kkzycdn.com,DIRECT  # kk 线分片
+DOMAIN-SUFFIX,subokk.com,DIRECT  # 速播线 play（海外探测失败，疑似限国内）
+DOMAIN-SUFFIX,hhuus.com,DIRECT  # 豪华线 play（海外探测失败，疑似限国内）
+DOMAIN-SUFFIX,gsuus.com,DIRECT  # 光速线 v（海外探测失败，疑似限国内）
+DOMAIN-SUFFIX,xluuss.com,DIRECT  # 新浪线 play（海外探测失败，疑似限国内）
+# ZIP0 zip0.com.resource v1.1.1（ZenMoFiShi）
+DOMAIN-SUFFIX,maowushi.com,DIRECT  # 线路5 vod1/vod2 清单+分片+密钥
+DOMAIN-SUFFIX,360zyx.vip,DIRECT  # 分片 vod
+DOMAIN-SUFFIX,jisuzyv.com,DIRECT  # 极速线 vv（海外探测失败，疑似限国内）
+DOMAIN-SUFFIX,bfllvip.com,DIRECT  # 暴风线 s1/s2
+DOMAIN-SUFFIX,ddbbffcdn.com,DIRECT  # 暴风分片 c1
+# 编号轮换线路（关键词）
+DOMAIN-KEYWORD,modujx,DIRECT  # 魔都线 play/bf.modujxNN（ZIP0 线路7）
+DOMAIN-KEYWORD,ryplay,DIRECT  # 如意线 cdnN.ryplayN（ZIP0 线路2）
+DOMAIN-KEYWORD,ryiplay,DIRECT  # 如意线 svip.ryiplayNN
+DOMAIN-KEYWORD,ffzy,DIRECT  # 非凡线 ffzy-play/online/bofang（海外 403，限国内）
+DOMAIN-KEYWORD,dytt,DIRECT  # 电影天堂线 dytt-live/play/film/look/hot（海外 403，限国内）
+DOMAIN-KEYWORD,lzcdn,DIRECT  # 量子线 lzcdnNN/lzcdnvN
+DOMAIN-KEYWORD,lz-cdn,DIRECT  # 量子线 hd.lz-cdnNN
+DOMAIN-KEYWORD,cdnlz,DIRECT  # 量子线 v.cdnlzNN
+DOMAIN-KEYWORD,fengbao,DIRECT  # 风暴线 v.fengbaoNN
+DOMAIN-KEYWORD,rrcdnbf,DIRECT  # 暴风分片 c1.rrcdnbfN
+# 驰时录解析/播放 IP（国内）
+IP-CIDR,43.248.128.134/32,DIRECT,no-resolve  # 驰时录 QY/TX/YK 线，移动镇江
+IP-CIDR,43.248.96.62/32,DIRECT,no-resolve  # 驰时录 独家3，移动镇江
+IP-CIDR,43.248.131.198/32,DIRECT,no-resolve  # 驰时录解析，移动镇江
+IP-CIDR,202.189.6.83/32,DIRECT,no-resolve  # 驰时录解析，国内
+IP-CIDR,111.170.141.203/32,DIRECT,no-resolve  # 驰时录解析，电信国内
+# 待实测（未启用）:
+# DOMAIN-SUFFIX,eny7kg.com,DIRECT  # 瓜子播放 wjm，CDN77 海外节点
+# DOMAIN-SUFFIX,ms39pn.com,DIRECT  # 瓜子海报 img2，Cloudflare
+# DOMAIN-SUFFIX,wsyzy.org,DIRECT  # 无损云海报 img1，Cloudflare

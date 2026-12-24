@@ -102,6 +102,8 @@ DOMAIN-SUFFIX,bfllvip.com,DIRECT
 DOMAIN-SUFFIX,ddbbffcdn.com,DIRECT
 # 非凡线海报图床 img（用户本地规则并入）
 DOMAIN-SUFFIX,feifeiimg.vip,DIRECT
+# 静态资源 static，疑似 getav 海报（用户本地规则并入）
+DOMAIN-SUFFIX,worldstatic.com,DIRECT
 # 编号轮换线路（关键词）
 # 魔都线 play/bf.modujxNN（ZIP0 线路7）
 DOMAIN-KEYWORD,modujx,DIRECT

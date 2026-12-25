@@ -1,0 +1,23 @@
+# Clash Royale 国际服规则集【Loon版】
+# NAME: ClashRoyale（Loon版）
+# AUTHOR: MiracleZhouY
+# REPO: https://github.com/MiracleZhouY/qx-config
+# UPDATED: 2026-12-25
+# 说明: 皇室战争国际服分流规则集，Loon 远程规则订阅，订阅时自行选择策略组（建议低延迟 HK/SG 组）。
+#       覆盖游戏服务器（game.clashroyaleapp.com，TCP 9339）、Supercell ID 登录、官网/商店/客服。
+#       放在 China/GEOIP 规则之前。国服（微信/QQ 登录）不要用本规则集，国服应直连。
+# 来源: 由 clash-royale-egern.yaml 转换，域名整理自 v2fly domain-list-community 的 supercell 分类
+#       （经 Valiumlove/MultiClientProxyCore 的 Egern 版 Supercell.yaml 核对），仅保留 Clash Royale 相关域名。
+
+DOMAIN,supercell.helpshift.com
+DOMAIN,supercell.zendesk.com
+DOMAIN-SUFFIX,clash.com
+DOMAIN-SUFFIX,clashroyale.com
+DOMAIN-SUFFIX,clashroyaleapp.com
+DOMAIN-SUFFIX,supercell.com
+DOMAIN-SUFFIX,supercell.net
+DOMAIN-SUFFIX,supercellcreators.com
+DOMAIN-SUFFIX,supercellgames.com
+DOMAIN-SUFFIX,supercellid.com
+DOMAIN-SUFFIX,supercellstore.com
+DOMAIN-SUFFIX,supr.cl

@@ -1,0 +1,25 @@
+# Clash Royale 国际服规则集【QX版】
+# NAME: ClashRoyale（QX版）
+# AUTHOR: MiracleZhouY
+# REPO: https://github.com/MiracleZhouY/qx-config
+# UPDATED: 2026-12-25
+# 说明: 皇室战争国际服分流规则集，Quantumult X 远程分流订阅。
+#       每条策略暂写 proxy，订阅时用 force-policy 指定你自己的策略组，例如:
+#       [filter_remote] 里加 force-policy=你的策略组名，即可整体改走该组。
+#       覆盖游戏服务器（game.clashroyaleapp.com，TCP 9339）、Supercell ID 登录、官网/商店/客服。
+#       放在 China/GEOIP 规则之前。国服（微信/QQ 登录）不要用本规则集，国服应直连。
+# 来源: 由 clash-royale-egern.yaml 转换，域名整理自 v2fly domain-list-community 的 supercell 分类
+#       （经 Valiumlove/MultiClientProxyCore 的 Egern 版 Supercell.yaml 核对），仅保留 Clash Royale 相关域名。
+
+host, supercell.helpshift.com, proxy
+host, supercell.zendesk.com, proxy
+host-suffix, clash.com, proxy
+host-suffix, clashroyale.com, proxy
+host-suffix, clashroyaleapp.com, proxy
+host-suffix, supercell.com, proxy
+host-suffix, supercell.net, proxy
+host-suffix, supercellcreators.com, proxy
+host-suffix, supercellgames.com, proxy
+host-suffix, supercellid.com, proxy
+host-suffix, supercellstore.com, proxy
+host-suffix, supr.cl, proxy
